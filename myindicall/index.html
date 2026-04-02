@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoIP Caller with Custom Number</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪞 VoIP Caller</h1>
+            <p>Set your temporary caller ID and make calls</p>
+        </header>
+
+        <div class="caller-id-section">
+            <label for="customNumber">Your Display Number:</label>
+            <input type="tel" id="customNumber" placeholder="+1 (555) 123-4567" maxlength="15">
+            <button id="setNumberBtn">Set Number</button>
+            <div id="currentNumber" class="current-number">Not set</div>
+        </div>
+
+        <div class="call-controls">
+            <div class="room-input">
+                <input type="text" id="roomId" placeholder="Enter Room ID (e.g., abc123)">
+                <button id="createRoom">Create Room</button>
+                <button id="joinRoom">Join Room</button>
+            </div>
+        </div>
+
+        <div id="callStatus" class="status"></div>
+
+        <div id="callInterface" class="call-interface hidden">
+            <div class="remote-video-container">
+                <video id="remoteVideo" autoplay playsinline muted></video>
+            </div>
+            <div class="local-video-container">
+                <video id="localVideo" autoplay playsinline muted></video>
+            </div>
+            <div class="call-buttons">
+                <button id="muteBtn" class="btn-secondary">🔇 Mute</button>
+                <button id="endCallBtn" class="btn-danger">📞 End Call</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
